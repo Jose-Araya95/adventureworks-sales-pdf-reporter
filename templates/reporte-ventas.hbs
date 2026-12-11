@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; padding: 0; color: #1e293b; font-size: 10pt; }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      background-color: #f1f5f9;
+      border-left: 4px solid #1b365d;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+    .summary-item span { display: block; font-size: 8pt; color: #64748b; text-transform: uppercase; }
+    .summary-item strong { font-size: 11pt; color: #0f172a; }
+
+    .category-section { margin-bottom: 20px; }
+    .category-header {
+      background-color: #1b365d;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-weight: 600;
+      font-size: 10.5pt;
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      justify-content: space-between;
+      page-break-after: avoid;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    th.num, td.num { text-align: right; }
+    th.center, td.center { text-align: center; }
+
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 9pt;
+    }
+    tr:nth-child(even) td { background-color: #f8fafc; }
+
+    .subtotal-row td {
+      background-color: #eff6ff !important;
+      font-weight: 700;
+      color: #1e3a8a;
+      border-top: 1.5px solid #93c5fd;
+      border-bottom: 1.5px solid #93c5fd;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 8pt;
+      font-weight: 600;
+    }
+    .badge-alta { background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-baja { background-color: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  </style>
+</head>
+<body>
+  <div class="summary-bar">
+    <div class="summary-item">
+      <span>Período Consultado (OrderDate)</span>
+      <strong>{{fechaInicio}} al {{fechaFin}}</strong>
+    </div>
+    <div class="summary-item">
+      <span>Productos Vendidos</span>
+      <strong>{{registros.length}} referencias</strong>
+    </div>
+    <div class="summary-item">
+      <span>Unidades Totales</span>
+      <strong>{{totalGeneralUnidades registros}} uds.</strong>
+    </div>
+    <div class="summary-item">
+      <span>Monto Total General</span>
+      <strong>{{totalGeneralMonto registros}}</strong>
+    </div>
+  </div>
+
+  {{#each (agruparPorCategoria registros)}}
+    <div class="category-section">
+      <div class="category-header">
+        <span>Categoría: {{categoria}}</span>
+        <span>{{productos.length}} productos</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 36%;">Nombre del Producto</th>
+            <th class="num" style="width: 14%;">Cant. Vendida</th>
+            <th class="num" style="width: 18%;">Monto Total</th>
+            <th class="num" style="width: 16%;">Precio Prom./Ud.</th>
+            <th class="center" style="width: 16%;">Clasificación</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each productos}}
+            <tr>
+              <td>{{Producto}}</td>
+              <td class="num">{{formatearEntero CantidadTotalVendida}}</td>
+              <td class="num">{{formatearMoneda MontoTotalVentas}}</td>
+              <td class="num">{{calcularPrecioPromedio MontoTotalVentas CantidadTotalVendida}}</td>
+              <td class="center">
+                {{#if (esAltaVenta CantidadTotalVendida)}}
+                  <span class="badge badge-alta">{{clasificarVenta CantidadTotalVendida}}</span>
+                {{else}}
+                  <span class="badge badge-baja">{{clasificarVenta CantidadTotalVendida}}</span>
+                {{/if}}
+              </td>
+            </tr>
+          {{/each}}
+          <tr class="subtotal-row">
+            <td>Subtotal {{categoria}}</td>
+            <td class="num">{{formatearEntero subtotalCantidad}}</td>
+            <td class="num">{{formatearMoneda subtotalMonto}}</td>
+            <td class="num">{{calcularPrecioPromedio subtotalMonto subtotalCantidad}}</td>
+            <td class="center">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  {{/each}}
+</body>
+</html>

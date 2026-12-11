@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; padding: 0; }
+    .page-wrapper {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 36px 16px 36px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1b365d;
+      padding-bottom: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 13pt; font-weight: 700; color: #1b365d; margin: 0; }
+    .brand-sub { font-size: 8.5pt; color: #475569; margin: 2px 0 0 0; }
+    .meta { text-align: right; font-size: 8.5pt; color: #334155; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 6px;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="header">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="8" fill="#1b365d"/>
+          <polygon points="8,30 18,12 24,22 28,16 34,30" fill="#38bdf8"/>
+          <circle cx="29" cy="11" r="3" fill="#facc15"/>
+        </svg>
+        <div>
+          <p class="brand-title">Reporte de Ventas por Producto</p>
+          <p class="brand-sub">Adventure Works Cycles • Departamento de Analítica Comercial</p>
+        </div>
+      </div>
+      <div class="meta">
+        <div><strong>Fecha de emisión:</strong> {{fechaActual}}</div>
+        <div><strong>Base de datos:</strong> AdventureWorks2025</div>
+      </div>
+    </div>
+   </div>
+  </div>
+</body>
+</html>

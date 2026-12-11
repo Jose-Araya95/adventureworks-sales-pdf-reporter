@@ -1,0 +1,18 @@
+{
+  "name": "adventureworks-jsreport-demo",
+  "version": "1.0.0",
+  "description": "Prototipo de reporteria AdventureWorks2025 con Node.js y jsreport",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "studio": "npx jsreport start"
+  },
+  "dependencies": {
+    "jsreport": "^4.15.0",
+    "msnodesqlv8": "^6.3.0",
+    "mssql": "^12.8.4"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  }
+}
